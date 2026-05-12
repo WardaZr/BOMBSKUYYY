@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="Images/bomb.png" type="image/x-icon">
+    <title>BOMSKUY!</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div id="welcome-screen">
+            <img src="Images/logo.png" alt="">
+            <div>
+                <form action="" onsubmit="startGame(event)">
+                    <input type="text" id="name" name="name" placeholder="Input Username">
+                    <select id="level" name="level">
+                        <option value="-">Select Level</option>
+                        <option value="1">Easy</option>
+                        <option value="2">Medium</option>
+                        <option value="3">Hard</option>
+                    </select>
+                    <div class="info-group">
+                        <button type="submit" class="btn">Play Game</button>
+                        <button class="btn" onclick="openPanel('game-instruction')">Instruction</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div id="game-panel">
+            <div id="game-board">
+                <img src="Images/char_down.png" alt="player" class="char" id="player">
+                <canvas id="game-arena"></canvas>
+            </div>
+
+            <div class="side-panel">
+                <img src="Images/logo_white.png" alt="">
+                <div id="player-info">
+                    <p>Player: <span id="player-name"></span></p>
+                    <p>Time: <span id="timer"></span></p>
+                </div>
+
+                <div id="hearts-container" class="hearts-row">
+                </div>
+
+                <div class="scores-container">
+                    <div class="score-item">
+                        <img src="Images/wall_crack.png" alt="Score Wall">
+                        <span> = <span id="score-walls">0</span></span>
+                    </div>
+                    <div class="score-item">
+                        <img src="Images/tnt.png" alt="Score TNT">
+                        <span> = <span id="score-tnt">0</span></span>
+                    </div>
+                    <div class="score-item">
+                        <img src="Images/ice.png" alt="Score Ice">
+                        <span> = <span id="score-ice">0</span></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="game-instruction" class="overlay-panel">
+            <div class="panel-body">
+                <div class="info-group">
+                    <h1>How to play game</h1>
+                    <button onclick="closePanel('game-instruction')" style="background: red; color: white; font-size: larger; height: fit-content;">X</button>
+                </div>
+                <ol style="font-size: larger; line-height: 2em;">
+                    <li>Input Username</li>
+                    <li>Put the bomb</li>
+                    <li>Blow up as many walls as possible</li>
+                    <li>Blow up enemies</li>
+                    <li>Enjoy!</li>
+                </ol>
+            </div>
+        </div>
+
+        <div id="game-pause" class="overlay-panel">
+            <div class="panel-body-center">
+                <h1>PAUSE</h1>
+                <button class="btn" onclick="returnGame();">Continue</button>
+            </div>
+        </div>
+
+        <div id="game-over" class="overlay-panel">
+            <div class="panel-body-center">
+                <h1>Game Over!</h1>
+                <p>Good Job David! your time <span id="timer-final"></span> with results:</p>
+                
+                <div style="display: flex; justify-content: center;">
+                    <div class="score-item">
+                        <img src="Images/wall_crack.png" alt="Score Wall">
+                        <span> = <span id="score-walls-final">0</span></span>
+                    </div>
+                    <div class="score-item">
+                        <img src="Images/tnt.png" alt="Score TNT">
+                        <span> = <span id="score-tnt-final">0</span></span>
+                    </div>
+                    <div class="score-item">
+                        <img src="Images/ice.png" alt="Score Ice">
+                        <span> = <span id="score-ice-final">0</span></span>
+                    </div>
+                </div>
+
+                <br>
+                <div >
+                    <button onclick="saveScore()" class="btn" style="background-color: rgb(203, 66, 16);">
+                        Save score
+                    </button>
+                    <button onclick="printLeaderboard();" class="btn" style="background-color: rgb(39, 99, 194);">
+                        Leaderboards
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="leaderboards" class="overlay-panel">
+            <div class="panel-body-center">
+                <h1>Leaderboards</h1>
+
+            <table align="center">
+                <thead>
+                    <tr>
+                        <th>Player Name</th>
+                        <th>Time</th>
+                        <th>
+                            <img src="Images/wall_crack.png" alt="Score Wall">
+                        </th>
+                        <th>
+                            <img src="Images/tnt.png" alt="Score TNT">
+                        </th>
+                        <th>
+                            <img src="Images/ice.png" alt="Score Ice">
+                        </th>
+                    </tr>
+                </thead>
+                <tbody id="history-list">
+                    <!-- <tr>
+                        <td>Sun</td>
+                        <td>10.00</td>
+                        <td>2</td>
+                        <td>5</td>
+                        <td>5</td>
+                    </tr> -->
+                </tbody>
+            </table>
+            <div >
+                <button onclick="window.location.reload();" class="btn" style="background-color: rgb(203, 66, 16); margin-right: 20px;">
+                    play Again
+                </button>
+                <button onclick="resetLeaderboard();" class="btn" style="background-color: rgb(39, 99, 194);">
+                    Reset
+                </button>
+            </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
